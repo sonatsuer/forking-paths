@@ -55,7 +55,7 @@ export const useSettingsStore = defineStore('settings', () => {
       sessionStorage.setItem(KEY_API_KEY, apiKey.value)
       skipped.value = false
       sessionStorage.removeItem(KEY_SKIPPED)
-      refreshModels(apiKey.value)
+      refreshModels(apiKey.value)  // intentionally fire-and-forget: UI updates reactively when models arrive
     } else {
       sessionStorage.removeItem(KEY_API_KEY)
       availableModels.value = FALLBACK_MODELS

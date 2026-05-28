@@ -27,7 +27,7 @@
       </button>
     </div>
     <div class="actions">
-      <button class="btn" @click="onExportPng">Export PNG</button>
+      <button class="btn" @click="props.onExportPngRequest">Export PNG</button>
       <button class="btn" @click="onExportJson">Export JSON</button>
       <button class="btn" @click="onExportMarkdown">Export MD</button>
       <button class="btn" @click="fileInputRef?.click()">Import JSON</button>
@@ -73,9 +73,6 @@ const dialogMode = ref<'confirm-overwrite' | 'success' | 'error' | null>(null)
 const dialogMessage = ref('')
 let pendingPayload: ExportPayload | null = null
 
-function onExportPng() {
-  props.onExportPngRequest()
-}
 
 function onExportJson() {
   downloadJson(store.exportState())
