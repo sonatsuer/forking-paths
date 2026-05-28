@@ -51,8 +51,14 @@
             {{ showKey ? 'Hide' : 'Show' }}
           </button>
         </div>
-        <p v-if="changingKey" class="key-hint">
-          Leave blank to keep the current key.
+        <p class="key-hint">
+          <template v-if="changingKey">Leave blank to keep the current key. </template>
+          <a
+            href="https://aistudio.google.com/app/apikey"
+            target="_blank"
+            rel="noopener"
+            class="key-link"
+          >Get a key at Google AI Studio ↗</a>
         </p>
       </div>
 
@@ -253,6 +259,8 @@ function save() {
   font-size: 0.78rem;
   color: #6b6f9a;
 }
+.key-link { color: #9b7af5; text-decoration: none; }
+.key-link:hover { text-decoration: underline; }
 
 .footer {
   display: flex;
