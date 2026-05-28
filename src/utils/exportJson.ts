@@ -63,7 +63,7 @@ export function parseJsonFile(file: File): Promise<ImportResult> {
     const reader = new FileReader()
     reader.onload = e => {
       try {
-        const raw = JSON.parse(e.target!.result as string)
+        const raw = JSON.parse((e.target as FileReader).result as string)
         resolve(validatePayload(raw))
       } catch {
         resolve({ ok: false, error: 'File is not valid JSON.' })

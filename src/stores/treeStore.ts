@@ -130,7 +130,9 @@ export const useTreeStore = defineStore('tree', () => {
   }
 
   function importTree(payload: ExportPayload): void {
-    nodes.value = { ...payload.tree.nodes }
+    // Deep-copy so that subsequent mutations (prune, etc.) don't corrupt
+    // the original payload object that AppToolbar still holds in memory.
+    nodes.value = JSON.parse(JSON.stringify(payload.tree.nodes))
     rootId.value = payload.tree.rootId
     pendingNodes.value = new Set()
     activeInputParentId.value = null

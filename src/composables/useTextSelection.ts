@@ -13,8 +13,9 @@ export function useTextSelection(containerRef: Ref<HTMLElement | null>) {
   const selection = ref<SelectionState | null>(null)
 
   function onMouseUp() {
-    // Small delay so the browser finalises the selection
-    setTimeout(() => {
+    // rAF waits until after the browser has committed the selection,
+    // ensuring getRangeAt(0) reflects the final state of the drag.
+    requestAnimationFrame(() => {
       const sel = window.getSelection()
       if (!sel || sel.isCollapsed || !containerRef.value) {
         selection.value = null
@@ -28,7 +29,7 @@ export function useTextSelection(containerRef: Ref<HTMLElement | null>) {
       const text = sel.toString().trim()
       if (!text) { selection.value = null; return }
       selection.value = { text, rect: range.getBoundingClientRect() }
-    }, 10)
+    })
   }
 
   function onMouseDown(e: MouseEvent) {

@@ -13,7 +13,4 @@ defineProps<{ path: string }>()
 </script>
 
 <style scoped>
-.tree-edge {
-  transition: d 0.3s ease;
-}
 </style>

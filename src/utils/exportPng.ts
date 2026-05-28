@@ -53,7 +53,8 @@ export async function exportPng(svgEl: SVGSVGElement): Promise<void> {
       const canvas = document.createElement('canvas')
       canvas.width  = width  * dpr
       canvas.height = height * dpr
-      const ctx = canvas.getContext('2d')!
+      const ctx = canvas.getContext('2d')
+      if (!ctx) { reject(new Error('Could not get 2D canvas context')); return }
       ctx.scale(dpr, dpr)
       ctx.fillStyle = '#0f1117'
       ctx.fillRect(0, 0, width, height)
