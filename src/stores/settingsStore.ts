@@ -18,6 +18,7 @@ const KEY_API_KEY       = 'gemini-api-key'
 const KEY_MODEL         = 'gemini-model'
 const KEY_SYSTEM_PROMPT = 'gemini-system-prompt'
 const KEY_DISPLAY_MODE  = 'forking-paths-display-mode'
+const KEY_SKIPPED       = 'forking-paths-api-skipped'
 
 export const useSettingsStore = defineStore('settings', () => {
   const apiKey         = ref(sessionStorage.getItem(KEY_API_KEY)       ?? '')
@@ -25,6 +26,7 @@ export const useSettingsStore = defineStore('settings', () => {
   const systemPrompt   = ref(sessionStorage.getItem(KEY_SYSTEM_PROMPT) ?? '')
   const availableModels = ref<GeminiModelInfo[]>(FALLBACK_MODELS)
   const modelsLoading   = ref(false)
+  const skipped         = ref(sessionStorage.getItem(KEY_SKIPPED) === 'true')
   const displayMode     = ref<DisplayMode>(
     (sessionStorage.getItem(KEY_DISPLAY_MODE) as DisplayMode | null) ?? 'tree',
   )
@@ -51,11 +53,18 @@ export const useSettingsStore = defineStore('settings', () => {
     apiKey.value = key.trim()
     if (apiKey.value) {
       sessionStorage.setItem(KEY_API_KEY, apiKey.value)
+      skipped.value = false
+      sessionStorage.removeItem(KEY_SKIPPED)
       refreshModels(apiKey.value)
     } else {
       sessionStorage.removeItem(KEY_API_KEY)
       availableModels.value = FALLBACK_MODELS
     }
+  }
+
+  function skip() {
+    skipped.value = true
+    sessionStorage.setItem(KEY_SKIPPED, 'true')
   }
 
   watch(model, val => {
@@ -79,5 +88,5 @@ export const useSettingsStore = defineStore('settings', () => {
     refreshModels(apiKey.value)
   }
 
-  return { apiKey, model, systemPrompt, availableModels, modelsLoading, displayMode, setApiKey }
+  return { apiKey, model, systemPrompt, availableModels, modelsLoading, displayMode, skipped, setApiKey, skip }
 })

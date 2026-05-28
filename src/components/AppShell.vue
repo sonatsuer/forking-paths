@@ -7,7 +7,7 @@
     <TreeCanvas ref="canvasRef" class="canvas" />
   </div>
 
-  <TokenModal v-if="!settings.apiKey" />
+  <TokenModal v-if="!settings.apiKey && !settings.skipped" />
   <SettingsPanel v-if="showSettings" @close="showSettings = false" />
 </template>
 

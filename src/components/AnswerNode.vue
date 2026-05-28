@@ -3,7 +3,12 @@
     <div class="node-header">
       <span class="label">answer</span>
       <NodeToolbar :can-prune="false">
-        <button class="btn-branch" title="New question from here" @click="openInlineInput">
+        <button
+          class="btn-branch"
+          :disabled="!settings.apiKey"
+          :title="settings.apiKey ? 'New question from here' : 'Cannot ask a question without an API key'"
+          @click="openInlineInput"
+        >
           + Ask
         </button>
       </NodeToolbar>
@@ -15,6 +20,7 @@
       v-if="selection"
       :selection-text="selection.text"
       :rect="selection.rect"
+      :has-api-key="!!settings.apiKey"
       @expand="onExpand"
     />
   </div>
@@ -24,12 +30,14 @@
 import { ref } from 'vue'
 import type { TreeNode } from '@/types/tree'
 import { useTreeStore } from '@/stores/treeStore'
+import { useSettingsStore } from '@/stores/settingsStore'
 import { useTextSelection } from '@/composables/useTextSelection'
 import NodeToolbar from './NodeToolbar.vue'
 import SelectionPopup from './SelectionPopup.vue'
 
 const props = defineProps<{ node: TreeNode }>()
-const store = useTreeStore()
+const store    = useTreeStore()
+const settings = useSettingsStore()
 const contentRef = ref<HTMLElement | null>(null)
 const { selection } = useTextSelection(contentRef)
 
@@ -89,5 +97,6 @@ function onExpand(question: string) {
   padding: 2px 8px;
   transition: background 0.15s;
 }
-.btn-branch:hover { background: rgba(46, 168, 122, 0.15); }
+.btn-branch:hover:not(:disabled) { background: rgba(46, 168, 122, 0.15); }
+.btn-branch:disabled { opacity: 0.4; cursor: not-allowed; }
 </style>

@@ -9,7 +9,12 @@
       rows="3"
       @keydown.ctrl.enter="submit"
     />
-    <button class="send-btn" :disabled="!text.trim()" @click="submit">
+    <button
+      class="send-btn"
+      :disabled="!text.trim() || !settings.apiKey"
+      :title="!settings.apiKey ? 'Cannot ask a question without an API key' : undefined"
+      @click="submit"
+    >
       Send
     </button>
   </div>
@@ -17,16 +22,18 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import { useSettingsStore } from '@/stores/settingsStore'
 
 const emit = defineEmits<{ submit: [text: string] }>()
 const text = ref('')
 const textareaRef = ref<HTMLTextAreaElement | null>(null)
+const settings = useSettingsStore()
 
 onMounted(() => textareaRef.value?.focus())
 
 function submit() {
   const t = text.value.trim()
-  if (!t) return
+  if (!t || !settings.apiKey) return
   emit('submit', t)
   text.value = ''
 }

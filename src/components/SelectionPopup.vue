@@ -5,7 +5,14 @@
       :style="{ top: `${top}px`, left: `${left}px` }"
       @mousedown.stop.prevent
     >
-      <button class="popup-btn" @click="onExpand">Can you expand on this?</button>
+      <button
+        class="popup-btn"
+        :disabled="!props.hasApiKey"
+        :title="props.hasApiKey ? undefined : 'Requires an API key'"
+        @click="onExpand"
+      >
+        {{ props.hasApiKey ? 'Can you expand on this?' : 'Needs an API key to expand' }}
+      </button>
     </div>
   </Teleport>
 </template>
@@ -13,10 +20,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   selectionText: string
   rect: DOMRect
-}>()
+  hasApiKey?: boolean
+}>(), { hasApiKey: true })
 
 const emit = defineEmits<{
   expand: [question: string]
@@ -54,6 +62,7 @@ function onExpand() {
   font-family: inherit;
   transition: background 0.15s, color 0.15s;
 }
-.popup-btn:hover { background: #222536; color: #e2e4f0; }
+.popup-btn:hover:not(:disabled) { background: #222536; color: #e2e4f0; }
+.popup-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .popup-btn + .popup-btn { border-top: 1px solid #2e3148; }
 </style>

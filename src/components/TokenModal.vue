@@ -35,6 +35,9 @@
       >
         Continue
       </button>
+      <button class="skip-btn" @click="settings.skip()">
+        Skip — I just want to view or import a tree
+      </button>
     </div>
   </div>
 </template>
@@ -137,4 +140,16 @@ function submit() {
 }
 .submit-btn:hover:not(:disabled) { background: #3d5ce0; }
 .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.skip-btn {
+  background: none;
+  border: none;
+  color: #6b6f9a;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.78rem;
+  padding: 4px 0;
+  text-align: center;
+  transition: color 0.15s;
+}
+.skip-btn:hover { color: #9b9fc0; }
 </style>
