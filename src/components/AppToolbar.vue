@@ -29,6 +29,7 @@
     <div class="actions">
       <button class="btn" @click="onExportPng">Export PNG</button>
       <button class="btn" @click="onExportJson">Export JSON</button>
+      <button class="btn" @click="onExportMarkdown">Export MD</button>
       <button class="btn" @click="fileInputRef?.click()">Import JSON</button>
       <button class="btn btn-settings" @click="emit('openSettings')">Settings</button>
       <input
@@ -55,6 +56,7 @@ import { ref } from 'vue'
 import { useTreeStore } from '@/stores/treeStore'
 import { useSettingsStore } from '@/stores/settingsStore'
 import { downloadJson, parseJsonFile } from '@/utils/exportJson'
+import { exportMarkdown } from '@/utils/exportMarkdown'
 import type { ExportPayload } from '@/types/tree'
 import ImportDialog from './ImportDialog.vue'
 
@@ -77,6 +79,10 @@ function onExportPng() {
 
 function onExportJson() {
   downloadJson(store.exportState())
+}
+
+function onExportMarkdown() {
+  exportMarkdown(store.nodes, store.rootId)
 }
 
 async function onFileChange(e: Event) {
