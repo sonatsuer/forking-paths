@@ -14,27 +14,33 @@ You start by asking a question. Gemini answers. You can then:
 - **Ask about a specific passage** — select any text inside an answer and choose *Can you expand on this?* to branch directly from that excerpt.
 - **Remove a branch** — click the prune button on any question node to remove that question, its answer, and all descendants. Pruning the first question resets the tree entirely.
 - **Retry on error** — if Gemini fails to respond, the error is shown in place of the answer with options to retry or remove the branch.
+- **Switch display modes** — the **Tree** mode shows the conversation growing left-to-right; **Document** mode renders the same tree as a top-to-bottom indented outline, like chapters and sections in a book.
 
-The tree is always fully visible. There is no collapsing or pagination — the canvas grows with the conversation and scrolls horizontally and vertically to accommodate it.
+The tree is always fully visible. There is no collapsing or pagination — the canvas grows with the conversation and scrolls to accommodate it.
+
+You can also use the app **without an API key** to import, view, and export a previously saved tree. Skip the key prompt on first load and all view and export features remain fully available; question-asking is disabled until a key is provided.
 
 ---
 
 ## How to use it
 
-1. **Open the app** and enter your [Gemini API key](https://aistudio.google.com/app/apikey) when prompted. The key is required to talk to Gemini; see the [Privacy](#privacy) section below.
+1. **Open the app.** You will be prompted for your [Gemini API key](https://aistudio.google.com/app/apikey). Enter it to enable question-asking, or click *Skip* to proceed in view-only mode (useful for importing and exploring a saved tree). See the [Privacy](#privacy) section for how the key is stored.
 2. **Type your first question** in the centre of the screen and press *Send* (or Ctrl+Enter).
 3. Wait for Gemini's answer to appear, then branch from it using *+ Ask* or by selecting text.
 4. Keep branching. The tree grows to the right; scroll to explore it.
-5. Use the **Settings** button in the toolbar to switch models, add a system prompt, or replace your API key.
+5. Use the **Tree / Document** toggle in the toolbar to switch between the spatial tree view and a linear document outline.
+6. Use the **Settings** button in the toolbar to switch models, add a system prompt, or replace your API key.
 
 ### Toolbar
 
-| Button | Action |
+| Control | Action |
 |---|---|
-| Export PNG | Downloads the full tree as a PNG image |
-| Export JSON | Downloads the tree as a JSON file |
+| Tree / Document | Toggles between the spatial tree layout and the indented document outline |
+| Export PNG | Downloads the full tree as a PNG image (captures whichever layout is currently active) |
+| Export JSON | Downloads the tree as a JSON file for later import |
+| Export MD | Downloads the tree as a Markdown file, structured as numbered sections |
 | Import JSON | Loads a previously exported tree (warns before overwriting an active session) |
-| Settings | Opens the settings panel |
+| Settings | Opens the settings panel (model, system prompt, API key) |
 
 ---
 

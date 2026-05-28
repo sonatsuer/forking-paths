@@ -23,6 +23,7 @@ interface ModelsListResponse {
 export async function fetchModels(apiKey: string): Promise<GeminiModelInfo[]> {
   let response: Response
   try {
+    // Key as query parameter — required by Google's REST API
     response = await fetch(
       `${BASE_URL}/models?key=${encodeURIComponent(apiKey)}`,
     )
@@ -99,6 +100,7 @@ export async function callGemini(
     body.systemInstruction = { parts: [{ text: systemPrompt.trim() }] }
   }
 
+  // Google's REST API requires the key as a query parameter — there is no header-based auth for this endpoint
   const url = `${BASE_URL}/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`
 
   let response: Response

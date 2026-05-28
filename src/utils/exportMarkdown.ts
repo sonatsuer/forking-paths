@@ -16,6 +16,7 @@ function build(
   if (node.type === 'question') {
     const title = depth === 0 ? 'Initial Question' : 'Follow Up Question'
     lines.push(`${hashes} ${prefix}${title}`, '', node.content, '')
+    // Only follow the answer child; error nodes are transient and not meaningful in export
     const answer = node.children.map(id => nodes[id]).find(n => n?.type === 'answer')
     if (answer) build(nodes, answer.id, depth, section, lines)
   } else if (node.type === 'answer') {
