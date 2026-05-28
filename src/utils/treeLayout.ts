@@ -2,7 +2,7 @@ import * as d3 from 'd3'
 import type { TreeNode, LayoutNode, LayoutEdge, LayoutResult } from '@/types/tree'
 
 // ── Constants ──────────────────────────────────────────────────────────────
-export const NODE_WIDTH = 300
+export const NODE_WIDTH = 450
 export const NODE_HEIGHT = 120  // fallback before first measurement
 export const GAP_X = 80         // horizontal gap between depth levels
 export const GAP_Y = 24         // vertical gap between siblings

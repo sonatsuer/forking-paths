@@ -46,7 +46,7 @@ function onPruneConfirm() {
   border: 1.5px solid #4f6ef7;
   border-radius: 10px;
   padding: 12px;
-  width: 300px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 8px;

@@ -10,6 +10,22 @@
         title="Source code on GitHub"
       >GitHub ↗</a>
     </div>
+    <div class="mode-toggle">
+      <button
+        class="btn-mode"
+        :class="{ active: settings.displayMode === 'tree' }"
+        @click="settings.displayMode = 'tree'"
+      >
+        Tree
+      </button>
+      <button
+        class="btn-mode"
+        :class="{ active: settings.displayMode === 'document' }"
+        @click="settings.displayMode = 'document'"
+      >
+        Document
+      </button>
+    </div>
     <div class="actions">
       <button class="btn" @click="onExportPng">Export PNG</button>
       <button class="btn" @click="onExportJson">Export JSON</button>
@@ -37,6 +53,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useTreeStore } from '@/stores/treeStore'
+import { useSettingsStore } from '@/stores/settingsStore'
 import { downloadJson, parseJsonFile } from '@/utils/exportJson'
 import type { ExportPayload } from '@/types/tree'
 import ImportDialog from './ImportDialog.vue'
@@ -47,7 +64,8 @@ const props = defineProps<{
 
 const emit = defineEmits<{ openSettings: [] }>()
 
-const store = useTreeStore()
+const store    = useTreeStore()
+const settings = useSettingsStore()
 const fileInputRef = ref<HTMLInputElement | null>(null)
 const dialogMode = ref<'confirm-overwrite' | 'success' | 'error' | null>(null)
 const dialogMessage = ref('')
@@ -124,6 +142,25 @@ function doImport(payload: ExportPayload, nodeCount: number) {
   text-decoration: none;
 }
 .source-link:hover { color: #9b9fc0; }
+.mode-toggle {
+  display: flex;
+  border: 1px solid #3d4266;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.btn-mode {
+  background: #1a1d27;
+  border: none;
+  color: #6b6f9a;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.78rem;
+  padding: 5px 14px;
+  transition: background 0.15s, color 0.15s;
+}
+.btn-mode + .btn-mode { border-left: 1px solid #3d4266; }
+.btn-mode:hover { color: #e2e4f0; }
+.btn-mode.active { background: #222536; color: #e2e4f0; }
 .actions { display: flex; gap: 8px; }
 .btn {
   background: #222536;

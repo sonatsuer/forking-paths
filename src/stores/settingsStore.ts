@@ -12,9 +12,12 @@ export const FALLBACK_MODELS: GeminiModelInfo[] = [
   { id: 'gemini-1.5-flash',                    label: 'Gemini 1.5 Flash'          },
 ]
 
+export type DisplayMode = 'tree' | 'document'
+
 const KEY_API_KEY       = 'gemini-api-key'
 const KEY_MODEL         = 'gemini-model'
 const KEY_SYSTEM_PROMPT = 'gemini-system-prompt'
+const KEY_DISPLAY_MODE  = 'forking-paths-display-mode'
 
 export const useSettingsStore = defineStore('settings', () => {
   const apiKey         = ref(sessionStorage.getItem(KEY_API_KEY)       ?? '')
@@ -22,6 +25,9 @@ export const useSettingsStore = defineStore('settings', () => {
   const systemPrompt   = ref(sessionStorage.getItem(KEY_SYSTEM_PROMPT) ?? '')
   const availableModels = ref<GeminiModelInfo[]>(FALLBACK_MODELS)
   const modelsLoading   = ref(false)
+  const displayMode     = ref<DisplayMode>(
+    (sessionStorage.getItem(KEY_DISPLAY_MODE) as DisplayMode | null) ?? 'tree',
+  )
 
   async function refreshModels(key: string) {
     if (!key) return
@@ -64,10 +70,14 @@ export const useSettingsStore = defineStore('settings', () => {
     }
   })
 
+  watch(displayMode, val => {
+    sessionStorage.setItem(KEY_DISPLAY_MODE, val)
+  })
+
   // Populate model list on startup when a key is already in sessionStorage
   if (apiKey.value) {
     refreshModels(apiKey.value)
   }
 
-  return { apiKey, model, systemPrompt, availableModels, modelsLoading, setApiKey }
+  return { apiKey, model, systemPrompt, availableModels, modelsLoading, displayMode, setApiKey }
 })

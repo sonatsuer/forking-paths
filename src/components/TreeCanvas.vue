@@ -82,7 +82,9 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { useTreeStore } from '@/stores/treeStore'
+import { useSettingsStore } from '@/stores/settingsStore'
 import { computeLayout } from '@/utils/treeLayout'
+import { computeDocumentLayout } from '@/utils/documentLayout'
 import type { LayoutResult } from '@/types/tree'
 import TreeEdge from './TreeEdge.vue'
 import StartNode from './StartNode.vue'
@@ -92,7 +94,8 @@ import ErrorNode from './ErrorNode.vue'
 
 const PAD = 60   // padding around the tree inside the SVG
 
-const store = useTreeStore()
+const store    = useTreeStore()
+const settings = useSettingsStore()
 const svgRef = ref<SVGSVGElement | null>(null)
 const inlineTaRef = ref<HTMLTextAreaElement | null>(null)
 const inlineText = ref('')
@@ -143,16 +146,18 @@ function setNodeEl(id: string, el: HTMLElement | null) {
 
 // ── Layout ─────────────────────────────────────────────────────────────────
 const layout = computed<LayoutResult>(() =>
-  computeLayout(store.nodes, store.rootId, measuredHeights.value)
+  settings.displayMode === 'document'
+    ? computeDocumentLayout(store.nodes, store.rootId, measuredHeights.value)
+    : computeLayout(store.nodes, store.rootId, measuredHeights.value)
 )
 
-// Translate the tree so the topmost node sits PAD px from the SVG top edge,
-// and the leftmost node sits PAD px from the left edge.
 const gTransform = computed(() => {
   const nodes = layout.value.nodes
   if (!nodes.length) return `translate(${PAD}, ${PAD})`
   const minX = Math.min(...nodes.map(n => n.x - n.height / 2))
-  return `translate(${PAD}, ${Math.round(-minX + PAD)})`
+  // Document mode: no x-offset (indentation is baked into ln.y)
+  const xOff = settings.displayMode === 'document' ? 0 : PAD
+  return `translate(${xOff}, ${Math.round(-minX + PAD)})`
 })
 
 // ── Viewport size ──────────────────────────────────────────────────────────
@@ -165,8 +170,7 @@ function onResize() {
 onMounted(() => window.addEventListener('resize', onResize))
 onUnmounted(() => window.removeEventListener('resize', onResize))
 
-// SVG grows with the tree; never smaller than the viewport so the
-// scroll container doesn't show ugly empty space for small trees.
+// SVG grows with the tree; never smaller than the viewport.
 const svgW = computed(() => Math.max(viewW.value, layout.value.totalWidth + PAD * 2))
 const svgH = computed(() => Math.max(viewH.value, layout.value.totalHeight + PAD * 2))
 

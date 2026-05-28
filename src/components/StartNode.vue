@@ -38,7 +38,7 @@ function submit() {
   border: 1.5px solid #6b47d6;
   border-radius: 12px;
   padding: 16px;
-  width: 300px;
+  width: 450px;
   display: flex;
   flex-direction: column;
   gap: 10px;
